@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg: #FFFFFF;
+    --card: #FFFFFF;
+    --text-primary: #000000;
+    --text-secondary: #111827;
+    --text-muted: #4B5563;
+    --border: #E5E7EB;
+
+    --bg-canvas: var(--bg);
+    --bg-sidebar: var(--card);
+    --bg-card: var(--card);
+    --bg-navbar: var(--card);
+    --border-color: var(--border);
+
+    /* Category Gradients - Light Mode (Airy & Wellness-Oriented) */
+    --grad-hydration: linear-gradient(135deg, #FFFFFF 0%, #EBF5FF 50%, #D8ECFF 100%);
+    --grad-calories: linear-gradient(135deg, #FFFFFF 0%, #FFF0EB 50%, #FFE0E8 100%);
+    --grad-health: linear-gradient(135deg, #FFFFFF 0%, #F0FAF0 50%, #E8F8D8 100%);
+    --grad-nutrition: linear-gradient(135deg, #FFFFFF 0%, #FFFDF0 50%, #FFF4D6 100%);
+
+    /* Soft Neumorphic Shadows (Light Mode) */
+    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 4px 10px -2px rgba(0, 0, 0, 0.02);
+    --soft-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.05);
+  }
+
+  .dark {
+    --bg: #121417;
+    --card: #232830;
+    --text-primary: #F3F4F6;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --border: #2D333B;
+
+    --bg-canvas: var(--bg);
+    --bg-sidebar: var(--card);
+    --bg-card: var(--card);
+    --bg-navbar: var(--card);
+    --border-color: var(--border);
+
+    /* Category Gradients - Dark Mode (Rich High-Contrast Dark Gradients) */
+    --grad-hydration: linear-gradient(135deg, #182638 0%, #1A314A 50%, #122133 100%);
+    --grad-calories: linear-gradient(135deg, #381E24 0%, #2E191E 50%, #231216 100%);
+    --grad-health: linear-gradient(135deg, #162F24 0%, #1A3D2E 50%, #10241B 100%);
+    --grad-nutrition: linear-gradient(135deg, #332B18 0%, #2C2514 50%, #201B0E 100%);
+
+    /* Muted Shadows (Dark Mode) */
+    --card-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.4);
+    --soft-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+}
+
+/* Theme Utilities */
+.bg-app-bg { background-color: var(--bg); }
+.bg-app-card { background-color: var(--card); }
+.text-app-primary { color: var(--text-primary); }
+.text-app-secondary { color: var(--text-secondary); }
+.text-app-muted { color: var(--text-muted); }
+.border-app-border { border-color: var(--border); }
+
+/* Base Card Styling */
+.soft-card {
+  background-color: var(--card);
+  color: var(--text-primary);
+  border-radius: 28px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border);
+  transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease, transform 250ms ease;
+}
+
+.soft-card-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.soft-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.12);
+}
+
+/* Category Specific Card Gradients (Theme Adaptive) */
+.card-hydration {
+  background: var(--grad-hydration) !important;
+  border-color: var(--border) !important;
+}
+
+.card-calories {
+  background: var(--grad-calories) !important;
+  border-color: var(--border) !important;
+}
+
+.card-health {
+  background: var(--grad-health) !important;
+  border-color: var(--border) !important;
+}
+
+.card-nutrition {
+  background: var(--grad-nutrition) !important;
+  border-color: var(--border) !important;
+}
+
+/* Water Wave Animations */
+@keyframes wave-move {
+  0% {
+    transform: translateX(0) translateZ(0) scaleY(1);
+  }
+  50% {
+    transform: translateX(-25%) translateZ(0) scaleY(0.85);
+  }
+  100% {
+    transform: translateX(-50%) translateZ(0) scaleY(1);
+  }
+}
+
+.animate-wave {
+  animation: wave-move 8s infinite linear;
+}
+
+.animate-wave-fast {
+  animation: wave-move 5s infinite linear;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A0AEC0;
+}

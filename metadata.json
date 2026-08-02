@@ -1,0 +1,6 @@
+{
+  "name": "HealthMate",
+  "description": "A cute, calm, and modern wellness companion for campus life, inspired by Apple Health and Headspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
